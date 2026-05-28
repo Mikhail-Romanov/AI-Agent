@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <title>AI Agent</title>
+
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: radial-gradient(circle, #0b0f17, #000);
+            }
+
+            .circle {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                background: radial-gradient(circle at 30% 30%, #6ee7ff, #1e293b);
+                box-shadow: 0 0 50px rgba(110, 231, 255, 0.3);
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .circle:active {
+                transform: scale(0.9);
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="circle" onclick="askAI()"></div>
+
+        <script>
+            async function askAI() {
+                const res = await fetch('http://localhost:3000/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: 'что моя цель?' }),
+                })
+
+                const data = await res.json()
+
+                const speech = new SpeechSynthesisUtterance(data.reply)
+                speech.lang = 'ru-RU'
+                speechSynthesis.speak(speech)
+            }
+        </script>
+    </body>
+</html>
